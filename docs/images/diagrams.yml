@@ -1,0 +1,25 @@
+# The content of each image. The style and the icons live in SVN11X/standards. Never edit an SVG by hand.
+# From a clone of standards: python scripts/diagrams.py build --folder ../arcanacart/docs/images
+
+diagrams:
+  overview:
+    format: steps
+    title: {es: "¿Qué hace con tu copia?", en: "What does it do with your copy?"}
+    alt:
+      es: "ArcanaCart identifica tu copia, busca datos dentro de ella y escribe un informe."
+      en: "ArcanaCart identifies your copy, searches for data inside it and writes a report."
+    cards:
+      - {role: check, icon: check, es: ["Identifica", "cuál copia es"], en: ["Identify", "which copy it is"]}
+      - {role: work, icon: search, es: ["Busca", "datos dentro"], en: ["Search", "data inside"]}
+      - {role: ok, icon: document, es: ["Informe", "en HTML"], en: ["Report", "in HTML"]}
+
+  evidence:
+    format: compare
+    title: {es: "¿Qué tan seguro es cada dato?", en: "How sure is each fact?"}
+    alt:
+      es: "El resultado separa lo que se leyó del archivo, lo que se infirió y lo que sigue sin saberse."
+      en: "The result keeps apart what was read from the file, what was inferred and what is still unknown."
+    cards:
+      - {role: ok, icon: approved, es: ["Leído", "está en el archivo"], en: ["Read", "it is in the file"]}
+      - {role: highlight, icon: study, es: ["Inferido", "es una deducción"], en: ["Inferred", "it is a deduction"]}
+      - {role: neutral, icon: question, es: ["Desconocido", "aún no se sabe"], en: ["Unknown", "not known yet"]}
