@@ -233,7 +233,7 @@ class InterpretationWorkflow(unittest.TestCase):
         path = self.root / "recipes.json"
         path.write_text(json.dumps(config))
         _, out = self.run_interpret(recipes=path)
-        page = (out / "index.html").read_text()
+        page = (out / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("<script>evil()", page)
         self.assertEqual(page.count(SCRIPT), 1)
         self.assertIn("sha256-" + base64.b64encode(hashlib.sha256(SCRIPT.encode()).digest()).decode(), page)
