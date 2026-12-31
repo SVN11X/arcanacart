@@ -84,7 +84,7 @@ class GhidraContractTests(unittest.TestCase):
         self.assertIn("ARM:LE:32:v4t", args)
         self.assertIn("GBALoader", args)
         self.assertNotIn("-overwrite", args)
-        self.assertIn(str(self.rom), args)
+        self.assertIn(str(self.rom.resolve()), args)
         resumed = ghidra.command(self.home, self.rom, self.out, resume=True)
         self.assertIn("-process", resumed)
         self.assertNotIn("-import", resumed)

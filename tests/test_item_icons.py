@@ -276,7 +276,7 @@ class ItemIcons(unittest.TestCase):
 
     def test_gallery_embedded_data_csp_and_no_external_scripts(self):
         self.extract()
-        page = (self.out / "index.html").read_text()
+        page = (self.out / "index.html").read_text(encoding="utf-8")
         self.assertIn(base64.b64encode(bytes.fromhex(digest(SCRIPT.encode()))).decode(), page)
         self.assertNotIn("<script src=", page)
         start = page.index('<script id="icon-data" type="application/json">')

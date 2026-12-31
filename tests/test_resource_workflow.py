@@ -53,7 +53,7 @@ class ResourceWorkflowTests(unittest.TestCase):
             self.assertTrue(all(r["compression"] in methods for r in doc["resources"]))
             self.assertEqual(set(doc["scan"]["methods"]), set(methods))
             if len(methods) == 1:
-                report = (out / "report.md").read_text()
+                report = (out / "report.md").read_text(encoding="utf-8")
                 self.assertIn("Formatos fuera de este barrido", report)
                 self.assertIn("No mide comprensión del juego", report)
 

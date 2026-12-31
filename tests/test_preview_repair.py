@@ -145,7 +145,7 @@ class PreviewRepair(unittest.TestCase):
             next_tile += page["tile_count"]
         self.assertEqual(next_tile, 34816)
         self.assertEqual(result["identified_by_user_review"], 0)
-        self.assertIn("Página de este bloque", (self.review / "index.html").read_text())
+        self.assertIn("Página de este bloque", (self.review / "index.html").read_text(encoding="utf-8"))
 
     def test_repair_reads_only_failed_blob_and_retains_good_png_and_recipes(self):
         self.legacy_bundle()
